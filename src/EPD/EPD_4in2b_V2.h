@@ -33,8 +33,10 @@
 #include "DEV_Config.h"
 
 // Display resolution
-#define EPD_4IN2B_V2_WIDTH       400
-#define EPD_4IN2B_V2_HEIGHT      300
+#define EPD_4IN2B_V2_WIDTH       122
+#define EPD_4IN2B_V2_HEIGHT      250
+#define EPD_4IN2B_V2_FULL			0
+#define EPD_4IN2B_V2_PART			1
 
 void EPD_4IN2B_V2_Init(void);
 void EPD_4IN2B_V2_Clear(void);
@@ -45,5 +47,6 @@ void EPD_4IN2B_V2_SendCommand(UBYTE Reg);
 void EPD_4IN2B_V2_SendData(UBYTE Data);
 void EPD_4IN2B_V2_SendData2(UBYTE *Data, UBYTE Len);
 void EPD_4IN2B_V2_TurnOnDisplay(void);
+void EPD_4IN2B_V2_TurnOnDisplay2(void);
 
 #endif

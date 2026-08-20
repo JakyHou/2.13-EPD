@@ -47,7 +47,7 @@ static epd_driver_t epd_drivers[] = {
      EPD_4IN2_V2_TurnOnDisplay, EPD_4IN2_V2_Sleep},
     {EPD_DRIVER_4IN2B_V2, EPD_4IN2B_V2_Init, EPD_4IN2B_V2_Clear,
      EPD_4IN2B_V2_SendCommand, EPD_4IN2B_V2_SendData2,
-     EPD_4IN2B_V2_TurnOnDisplay, EPD_4IN2B_V2_Sleep},
+     EPD_4IN2B_V2_TurnOnDisplay2, EPD_4IN2B_V2_Sleep},
 };
 
 static epd_driver_t *epd_driver_get(uint8_t id)
@@ -163,13 +163,14 @@ static void epd_service_process(ble_epd_t * p_epd, uint8_t * p_data, uint16_t le
               {
                   p_epd->driver = driver;
                   p_epd->config.driver_id = driver->id;
-                  err_code = epd_config_save(&p_epd->config);
-                  NRF_LOG_DEBUG("epd_config_save: %d\n", err_code);
+                //   err_code = epd_config_save(&p_epd->config);
+                //   NRF_LOG_DEBUG("epd_config_save: %d\n", err_code);
               }
+              p_epd->driver->init();
           }
 
-          NRF_LOG_INFO("[EPD]: DRIVER=%d\n", p_epd->driver->id);
-          p_epd->driver->init();
+        //   NRF_LOG_INFO("[EPD]: DRIVER=%d\n", p_epd->driver->id);
+          
           break;
 
       case EPD_CMD_CLEAR:
